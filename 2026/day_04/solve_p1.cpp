@@ -1,6 +1,8 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <format>
+#include <set>
 
 int main() {
     std::ios_base::sync_with_stdio(false);
@@ -15,11 +17,25 @@ int main() {
     }
 
     std::string line;
+    int ans = 0;
     while(std::getline(file, line)) {
 
-        
+        std::set<char> letters; 
+
+        for(auto& ch : line) {
+            if(ch != '?') {
+                letters.insert(ch);
+
+            }
+        }
+        if(letters.size() == 0 || letters.size() == 1) ans += 1;
+        else {
+            ans += letters.size();
+        }
 
     }
+
+    std::cout << std::format("{}\n", ans);
 
     return 0;
 }
