@@ -1,4 +1,0 @@
-with open("test.txt") as file:
-    data = file.readline().strip().split(" ")
-
-print(data)
